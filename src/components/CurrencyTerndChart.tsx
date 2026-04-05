@@ -1,14 +1,14 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { api } from '../api/client';
 
-const CurrencyTrendChart = ({ base, symbol }) => {
+const CurrencyTrendChart = ({ base, symbol }: { base: string, symbol: string }) => {
     const [chartData, setChartData] = useState(null);
     const [range, setRange] = useState('7'); // Default 3 days
     const [loading, setLoading] = useState(true);
 
     // Helper to calculate the start date based on the range string
-    const getStartDate = (days) => {
+    const getStartDate = (days: string) => {
         const date = new Date();
         if (days === '1y') {
             date.setFullYear(date.getFullYear() - 1);
@@ -83,41 +83,41 @@ const CurrencyTrendChart = ({ base, symbol }) => {
 
             {/* Chart Area */}
             <div className="flex-1 w-full min-h-[300px]">{loading ? (
-                    <div className="h-full w-full flex items-center justify-center text-indigo-500 font-medium">
-                        Loading chart data...
-                    </div>
-                ) : chartData ? (
-                    <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={chartData}>
-                            <defs>
-                                <linearGradient id="colorRate" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.3} />
-                                    <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
-                                </linearGradient>
-                            </defs>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e0e7ff" />
-                            <XAxis
-                                dataKey="date"
-                                tick={{ fontSize: 12 }}
-                                interval={range === '1y' ? 'preserveStartEnd' : 'preserveEnd'}
-                            />
-                            <YAxis domain={[domain.min, domain.max]} hide={true} />
-                            <Tooltip
-                                contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
-                            />
-                            <Area
-                                type="monotone"
-                                dataKey="rate"
-                                stroke="#4f46e5"
-                                strokeWidth={3}
-                                fill="url(#colorRate)"
-                                animationDuration={1000}
-                            />
-                        </AreaChart>
-                    </ResponsiveContainer>
-                ) : (
-                    <div className="flex items-center justify-center h-full text-gray-400">No data available</div>
-                )}
+                <div className="h-full w-full flex items-center justify-center text-indigo-500 font-medium">
+                    Loading chart data...
+                </div>
+            ) : chartData ? (
+                <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={chartData}>
+                        <defs>
+                            <linearGradient id="colorRate" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.3} />
+                                <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
+                            </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e0e7ff" />
+                        <XAxis
+                            dataKey="date"
+                            tick={{ fontSize: 12 }}
+                            interval={range === '1y' ? 'preserveStartEnd' : 'preserveEnd'}
+                        />
+                        <YAxis domain={[domain.min, domain.max]} hide={true} />
+                        <Tooltip
+                            contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
+                        />
+                        <Area
+                            type="monotone"
+                            dataKey="rate"
+                            stroke="#4f46e5"
+                            strokeWidth={3}
+                            fill="url(#colorRate)"
+                            animationDuration={1000}
+                        />
+                    </AreaChart>
+                </ResponsiveContainer>
+            ) : (
+                <div className="flex items-center justify-center h-full text-gray-400">No data available</div>
+            )}
             </div>
         </div>
     );

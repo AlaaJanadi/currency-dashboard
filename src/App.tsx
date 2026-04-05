@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "./api/client"
 import ExchangeRateCard from "./components/ExchangeRateCard";
-import { ArrowLeftRight, TrendingUp, BarChart3, Coins, DollarSign } from "lucide-react";
+import { ArrowLeftRight, BarChart3, Coins, DollarSign } from "lucide-react";
 import CurrencyTable from "./components/CurrencyTable";
 import CurrencyTrendChart from "./components/CurrencyTerndChart";
 
@@ -102,7 +102,7 @@ function App() {
                 className="px-3 py-2 border-0 bg-white/90 rounded-lg focus:outline-none focus:ring-2 focus:ring-white text-gray-800 font-semibold hover:bg-white transition-colors"
               >
                 <option value="">From Currency</option>
-                {codes && Object.entries(codes).map(([code, name]) => (
+                {codes && Object.entries(codes).map(([code, _name]) => (
                   <option key={code} value={code}>{code}</option>
                 ))}
               </select>
@@ -121,7 +121,7 @@ function App() {
                 className="px-3 py-2 border-0 bg-white/90 rounded-lg focus:outline-none focus:ring-2 focus:ring-white text-gray-800 font-semibold hover:bg-white transition-colors"
               >
                 <option value="">To Currency</option>
-                {codes && Object.entries(codes).map(([code, name]) => (
+                {codes && Object.entries(codes).map(([code, _name]) => (
                   <option key={code} value={code}>{code}</option>
                 ))}
               </select>
@@ -133,7 +133,7 @@ function App() {
       {/* Dashboard Grid Layout */}
       <div className="max-w-[1920px] mx-auto px-6 py-6">
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          
+
           {/* Left Column - Exchange Rate Card */}
           <div className="xl:col-span-1">
             {exchangeRate ? (

@@ -2,8 +2,14 @@ import { DollarSign, TrendingUp, TrendingDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
 
+interface CurrencyData {
+    base: string;
+    date: string;
+    rates: Record<string, number>;
+}
 
-const CurrencyTable = ({ data }) => {
+
+const CurrencyTable = ({ data }: { data: CurrencyData }) => {
     const { base, date, rates } = data;
 
     const [codes, setCodes] = useState(null)
