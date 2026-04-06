@@ -2,8 +2,13 @@ import { useEffect, useState, useMemo } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { api } from '../api/client';
 
+interface ChartPoint {
+    date: string;
+    rate: number;
+}
+
 const CurrencyTrendChart = ({ base, symbol }: { base: string, symbol: string }) => {
-    const [chartData, setChartData] = useState(null);
+    const [chartData, setChartData] = useState<ChartPoint[]>([]);
     const [range, setRange] = useState('7'); // Default 3 days
     const [loading, setLoading] = useState(true);
 
@@ -35,9 +40,9 @@ const CurrencyTrendChart = ({ base, symbol }: { base: string, symbol: string }) 
                 // 3. Pass the calculated string
                 const res = await api.getHistoricalData(base, symbol, calculatedDate);
                 if (res && res.rates) {
-                    const transformed = Object.entries(res.rates).map(([date, rateObj]) => ({
+                    const transformed: ChartPoint[] = Object.entries(res.rates).map(([date, rateObj]) => ({
                         date: range === '1y' || range === '3y' ? date.split('-').join('/') : date.split('-').slice(1).join('/'),
-                        rate: Object.values(rateObj)[0]
+                        rate: Object.values(rateObj as Record<string, number>)[0]
                     }));
                     setChartData(transformed);
                 }

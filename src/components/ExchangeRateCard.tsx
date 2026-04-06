@@ -1,13 +1,15 @@
 import { ArrowRight, Calendar, TrendingUp } from 'lucide-react';
 
-const CurrencyRateCard = ({ data, amount: customAmount = 1 }) => {
+export type CurrencyData = { base: string, date: string, rates: Record<string, number> };
+
+const CurrencyRateCard = ({ data, amount: customAmount = 1 }: { data: CurrencyData, amount?: number }) => {
   // Destructure the new data structure
   const { base, date, rates } = data;
 
   // Get the target currency and its rate (assuming one rate in the object)
   const targetCurrency = Object.keys(rates)[0];
   const rateValue = rates[targetCurrency];
-  
+
   // Calculate converted amount
   const convertedAmount = customAmount * rateValue;
 
